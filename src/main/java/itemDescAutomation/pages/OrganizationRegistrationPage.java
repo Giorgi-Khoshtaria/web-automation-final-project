@@ -4,6 +4,9 @@ import itemDescAutomation.base.BasePage;
 import itemDescAutomation.dataObject.registrationData.organization.OrganizationTestData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
 
 public class OrganizationRegistrationPage extends BasePage {
   private final By
@@ -30,6 +33,9 @@ public class OrganizationRegistrationPage extends BasePage {
 
   public String getTitle(){
     return  getText(sectionTitle);
+  }
+  public String getProgressBackground(int index){
+    return  getElements(progressbar).get(index).getCssValue("background");
   }
   public void submitOrganization(OrganizationTestData.OrganizationData data){
     sendKeys(organizationNameField, data.organizationName());
