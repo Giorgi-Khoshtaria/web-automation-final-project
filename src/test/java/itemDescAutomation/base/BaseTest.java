@@ -1,5 +1,5 @@
 package itemDescAutomation.base;
-
+import itemDescAutomation.utils.AppRoutes;
 import itemDescAutomation.utils.ConfigReader;
 import itemDescAutomation.utils.DriverManager;
 import org.openqa.selenium.Dimension;
@@ -20,7 +20,7 @@ public class BaseTest {
                     ConfigReader.getInt("window.height")
             )
     );
-    driver.get(ConfigReader.get("base.url"));
+    driver.get(AppRoutes.home);
   }
 
   @AfterMethod

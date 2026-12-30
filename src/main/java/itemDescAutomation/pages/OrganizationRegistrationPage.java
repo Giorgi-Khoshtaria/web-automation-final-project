@@ -16,12 +16,21 @@ public class OrganizationRegistrationPage extends BasePage {
           organizationPhoneField = By.id("mantine-vxwfo185u"),
           textInputError=By.className("mantine-TextInput-wrapper"),
           selectInpuTError=By.className("mantine-Select-error"),
-          nextButton=By.className("m_80f1301b");
+          nextButton=By.className("m_80f1301b"),
+          sectionTitle =By.className("mantine-Title-root"),
+          progressLabel=By.className("StepProgress-module-scss-module__dmdqPq__label"),
+          progressbar=By.className("StepProgress-module-scss-module__dmdqPq__bar");
 
-  protected OrganizationRegistrationPage(WebDriver driver) {
+
+
+
+  public OrganizationRegistrationPage(WebDriver driver) {
     super(driver);
   }
 
+  public String getTitle(){
+    return  getText(sectionTitle);
+  }
   public void submitOrganization(OrganizationTestData.OrganizationData data){
     sendKeys(organizationNameField, data.organizationName());
     sendKeys(organizationIdentificationCodeField,data.identificationCode());
