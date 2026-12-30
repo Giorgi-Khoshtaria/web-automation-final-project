@@ -1,4 +1,4 @@
-package itemDescAutomation.tests.auth.registration.suites;
+package itemDescAutomation.tests.auth.registration.organization.suites;
 
 import itemDescAutomation.base.BaseTest;
 import itemDescAutomation.dataObject.registrationData.organization.OrganizationTestData;

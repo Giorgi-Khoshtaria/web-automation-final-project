@@ -55,4 +55,8 @@ public class BasePage {
     select.selectByVisibleText(value);
   }
 
+  protected String getAttribute(By locator,String attribute){
+    return driver.findElement(locator).getAttribute(attribute);
+  }
+
 }

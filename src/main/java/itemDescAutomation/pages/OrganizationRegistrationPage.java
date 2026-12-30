@@ -22,7 +22,9 @@ public class OrganizationRegistrationPage extends BasePage {
           nextButton=By.className("m_80f1301b"),
           sectionTitle =By.className("mantine-Title-root"),
           progressLabel=By.className("StepProgress-module-scss-module__dmdqPq__label"),
-          progressbar=By.className("StepProgress-module-scss-module__dmdqPq__bar");
+          progressbar=By.className("StepProgress-module-scss-module__dmdqPq__bar"),
+          goBack=By.className("m_811560b9");
+
 
 
 
@@ -45,8 +47,24 @@ public class OrganizationRegistrationPage extends BasePage {
     selectOption(municipalityDropdown,data.municipality());
     sendKeys(organizationEmailField,data.email());
     sendKeys(organizationPhoneField,data.phone());
+
     click(nextButton);
 
+  }
+
+  public void goBack(){
+    click(goBack);
+  }
+  public OrganizationTestData.OrganizationData getOrganizationFormData(){
+    return  new OrganizationTestData.OrganizationData(
+            getAttribute(organizationNameField, "value"),
+            getAttribute(organizationIdentificationCodeField, "value"),
+            getAttribute(organizationTypeField, "value"),
+            getAttribute(taxpayerTypeDropdown, "value"),
+            getAttribute(municipalityDropdown, "value"),
+            getAttribute(organizationEmailField, "value"),
+            getAttribute(organizationPhoneField, "value")
+    );
   }
 
 }
