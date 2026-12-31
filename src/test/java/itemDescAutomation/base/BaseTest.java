@@ -14,12 +14,7 @@ public class BaseTest {
   @BeforeMethod
   public void setUp() {
     driver = DriverManager.getDriver();
-    driver.manage().window().setSize(
-            new Dimension(
-                    ConfigReader.getInt("window.width"),
-                    ConfigReader.getInt("window.height")
-            )
-    );
+    driver.manage().window().maximize();
     driver.get(AppRoutes.home);
   }
 
