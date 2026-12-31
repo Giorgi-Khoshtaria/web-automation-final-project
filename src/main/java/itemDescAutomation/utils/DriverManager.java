@@ -27,14 +27,11 @@ public class DriverManager {
 
   private static WebDriver createDriver() {
     String browser = ConfigReader.get("browser").toLowerCase();
-    switch (browser) {
-      case "chrome":
-        return creteChrome();
-      case "firefox":
-        return createFirefox();
-      default:
-        throw new IllegalArgumentException("unknown browser" + browser);
-    }
+    return switch (browser) {
+      case "chrome" -> creteChrome();
+      case "firefox" -> createFirefox();
+      default -> throw new IllegalArgumentException("unknown browser" + browser);
+    };
   }
 
 
