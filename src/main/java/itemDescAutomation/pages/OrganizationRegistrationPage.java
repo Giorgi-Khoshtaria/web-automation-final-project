@@ -1,11 +1,12 @@
 package itemDescAutomation.pages;
 
 import itemDescAutomation.base.BasePage;
+import itemDescAutomation.base.OrganizationBasePage;
 import itemDescAutomation.dataObject.registrationData.organization.OrganizationTestData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class OrganizationRegistrationPage extends BasePage {
+public class OrganizationRegistrationPage extends OrganizationBasePage {
   private final By
           organizationNameField = By.cssSelector("[data-testid='organization-name']"),
           organizationIdentificationCodeField = By.cssSelector("[data-testid='organization-identification-code']"),
@@ -14,16 +15,36 @@ public class OrganizationRegistrationPage extends BasePage {
           municipalityDropdown = By.cssSelector("[data-testid='organization-municipality']"),
           organizationEmailField = By.cssSelector("[data-testid='organization-email']"),
           organizationPhoneField = By.cssSelector("[data-testid='organization-phone-number']"),
-
           organizationNextButton = By.cssSelector("[data-testid='organization-submit']"),
-          textInputError = By.cssSelector("input[aria-invalid='true']"),
-          selectInputError = By.cssSelector("input[aria-invalid='true']"),
 
-          sectionTitle =  By.cssSelector("[data-testid='registration-step-title']"),
           progressbar = By.className("StepProgress-module-scss-module__dmdqPq__bar"),
-          goBack = By.cssSelector("[data-testid='admin-back']");
+          goBack = By.cssSelector("[data-testid='admin-back']"),
 
+  // Organization step
+  organizationNameError = By.cssSelector("[data-testid='organization-name-error']"),
+  organizationIdentificationCodeError = By.cssSelector("[data-testid='organization-identification-code-error']"),
+  organizationTypeError = By.cssSelector("[data-testid='organization-type-error']"),
+  organizationTaxpayerTypeError = By.cssSelector("[data-testid='organization-taxpayer-type-error']"),
+  organizationMunicipalityError = By.cssSelector("[data-testid='organization-municipality-error']"),
+  organizationEmailError = By.cssSelector("[data-testid='organization-email-error']"),
+  organizationPhonePrefixError = By.cssSelector("[data-testid='organization-phone-prefix-error']"),
+  organizationPhoneNumberError = By.cssSelector("[data-testid='organization-phone-number-error']"),
+  organizationFormError = By.cssSelector("[data-testid='organization-form-error']"),
 
+  // Admin step
+  adminFirstNameError = By.cssSelector("[data-testid='admin-first-name-error']"),
+  adminLastNameError = By.cssSelector("[data-testid='admin-last-name-error']"),
+  adminPersonalIdError = By.cssSelector("[data-testid='admin-personal-id-error']"),
+  adminGenderError = By.cssSelector("[data-testid='admin-gender-error']"),
+  adminEmailError = By.cssSelector("[data-testid='admin-email-error']"),
+  adminPhonePrefixError = By.cssSelector("[data-testid='admin-phone-prefix-error']"),
+  adminPhoneNumberError = By.cssSelector("[data-testid='admin-phone-number-error']"),
+  adminPasswordError = By.cssSelector("[data-testid='admin-password-error']"),
+  adminPasswordConfirmError = By.cssSelector("[data-testid='admin-password-confirm-error']"),
+  adminFormError = By.cssSelector("[data-testid='admin-form-error']"),
+
+  // Code step
+  registrationCodeError = By.cssSelector("[data-testid='registration-code-error']");
 
 
 
@@ -31,10 +52,7 @@ public class OrganizationRegistrationPage extends BasePage {
     super(driver);
   }
 
-  public String getTitle(){
 
-    return  getText(sectionTitle);
-  }
 
   public String getProgressBackground(int index){
     return  getElements(progressbar).get(index).getCssValue("background");
@@ -54,9 +72,6 @@ public class OrganizationRegistrationPage extends BasePage {
 
   public void goBack(){
     click(goBack);
-  }
-  public void waitForTitle(String title){
-    waitUntilTextIsPresent(sectionTitle,title);
   }
   public OrganizationTestData.OrganizationData getOrganizationFormData(){
     return  new OrganizationTestData.OrganizationData(

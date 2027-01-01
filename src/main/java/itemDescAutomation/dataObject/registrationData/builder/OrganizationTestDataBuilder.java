@@ -5,7 +5,7 @@ import itemDescAutomation.dataObject.registrationData.organization.OrganizationF
 
 public class OrganizationTestDataBuilder {
 
-  public static OrganizationTestData.OrganizationData generateOrganizationDataWithOverride(
+  public  OrganizationTestData.OrganizationData generateOrganizationDataWithOverride(
           OrganizationField field,
           String value
   ) {

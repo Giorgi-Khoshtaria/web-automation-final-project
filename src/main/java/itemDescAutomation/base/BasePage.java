@@ -14,7 +14,7 @@ import java.util.List;
 
 public class BasePage {
   protected WebDriver driver;
-  protected WebDriverWait wait;
+  protected static WebDriverWait wait;
 
 
   protected BasePage(WebDriver driver) {
@@ -24,7 +24,7 @@ public class BasePage {
   }
 
 
-  protected WebElement visibilityOfElementLocated(By locator) {
+  protected static WebElement visibilityOfElementLocated(By locator) {
     return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
   }
 
@@ -42,7 +42,7 @@ public class BasePage {
     wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
   }
 
-  protected String getText(By locator) {
+  protected static String getText(By locator) {
     WebElement element = visibilityOfElementLocated(locator);
     return element.getText();
   }
